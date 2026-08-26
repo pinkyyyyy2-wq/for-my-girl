@@ -376,24 +376,31 @@
     <p>© 2026. Handcrafted with love.</p>
   </footer>
 
-  <script>
-    // 1. Live Relationship Counter (Change date dito)
-    const startDate = new Date("2024-11-23T00:00:00").getTime();
+<script>
+  // 1. Live Relationship Counter
+  // Starting date: September 1, 2005
+  const startDate = new Date("2005-09-01T00:00:00").getTime();
 
-    function updateCounter() {
-      const now = new Date().getTime();
-      const diff = now - startDate;
+  function updateCounter() {
+    const now = new Date().getTime();
+    const diff = now - startDate;
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / 1000 / 60) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
 
-      document.getElementById("days").innerText = String(days).padStart(2, '0');
-      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-    }
+    document.getElementById("days").innerText = String(days).padStart(2, '0');
+    document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+    document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+    document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+  }
+
+  // Update every second
+  updateCounter();
+  setInterval(updateCounter, 1000);
+</script>
+
     setInterval(updateCounter, 1000);
     updateCounter();
 
