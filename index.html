@@ -401,27 +401,6 @@
   setInterval(updateCounter, 1000);
 </script>
 
-    setInterval(updateCounter, 1000);
-    updateCounter();
-
-    // 2. Letter Toggle
-    function toggleLetter() {
-      const content = document.getElementById("letterText");
-      content.style.display = content.style.display === "block" ? "none" : "block";
-    }
-
-    // 3. Floating Hearts Background Generator
-    const heartContainer = document.getElementById('hearts');
-    function createHeart() {
-      const heart = document.createElement('div');
-      heart.classList.add('heart');
-      heart.innerHTML = '♥';
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
-      heartContainer.appendChild(heart);
-      setTimeout(() => heart.remove(), 8000);
-    }
-    setInterval(createHeart, 500);
   </script>
 </body>
 </html>
