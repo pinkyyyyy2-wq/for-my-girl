@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #8b3a4a;
+      --accent: #e5989b;
+      --bg-cream: #fffaf7;
+      --card-bg: #ffffff;
+      --text: #4a403d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: var(--accent);
+      opacity: 0.6;
+      animation: floatUp 8s linear infinite;
+      font-size: 1.2rem;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+
+    section {
+      padding: 70px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #998380;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      max-width: 500px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    /* Timer */
+    .timer-grid {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+    .time-box {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 15px 20px;
+      box-shadow: 0 4px 15px rgba(139, 58, 74, 0.08);
+      min-width: 80px;
+    }
+    .time-box span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .time-box label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+    }
+
+    /* Polaroid Gallery */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .polaroid {
+      background: white;
+      padding: 12px 12px 25px 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      transition: transform 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin: 40px auto;
+      max-width: 650px;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      background: var(--accent);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1px;
+    }
+    .timeline-item {
+      padding: 15px 30px;
+      position: relative;
+      width: 50%;
+      text-align: right;
+    }
+    .timeline-item.right {
+      left: 50%;
+      text-align: left;
+    }
+    .timeline-content {
+      background: white;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .timeline-item::after {
+      content: '♥';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -10px;
+      top: 15px;
+      background: var(--bg-cream);
+      color: var(--primary);
+      z-index: 1;
+      font-size: 14px;
+      text-align: center;
+      line-height: 20px;
+    }
+    .timeline-item.right::after {
+      left: -10px;
+    }
+
+    /* Reasons Cards */
+    .reasons-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .reason-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px 20px;
+      max-width: 260px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--accent);
+      font-style: italic;
+    }
+    .reason-card .num {
+      font-style: normal;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Interactive Letter Section */
+    .letter-container {
+      margin: 40px auto;
+      max-width: 500px;
+      cursor: pointer;
+    }
+    .envelope {
+      background: #f4c2c2;
+      padding: 30px;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .envelope:hover {
+      transform: scale(1.02);
+    }
+    .letter-content {
+      display: none;
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      margin-top: 20px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    footer p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .timeline::after { left: 20px; }
+      .timeline-item { width: 100%; text-align: left; padding-left: 45px; }
+      .timeline-item.right { left: 0%; }
+      .timeline-item::after { left: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-container" id="hearts"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="subtitle">Happy Birthday, My Love</div>
+    <h1>Happy 21yrs old</h1>
+    <p>EveryDay I spent with you has been a dream come true. Here is our small celebration together.</p>
+
+    <!-- Live Counter -->
+    <div class="subtitle">Time We've Shared</div>
+    <div class="timer-grid">
+      <div class="time-box"><span id="days">00</span><label>Days</label></div>
+      <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+      <div class="time-box"><span id="minutes">00</span><label>Minutes</label></div>
+      <div class="time-box"><span id="seconds">00</span><label>Seconds</label></div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section>
+    <div class="subtitle">A collection of sweet memories</div>
+    <h2>Our Polaroid Gallery</h2>
+    <div class="polaroid-grid">
+      <div class="polaroid"><img src="https://picsum.photos/400/400?random=1" alt="Pic 1"><p style="margin-top:8px; font-size:0.85rem;">Beach Day 🌊</p></div>
+      <div class="polaroid"><img src="https://picsum.photos/400/400?random=2" alt="Pic 2"><p style="margin-top:8px; font-size:0.85rem;">Café Dates ☕</p></div>
+      <div class="polaroid"><img src="https://picsum.photos/400/400?random=3" alt="Pic 3"><p style="margin-top:8px; font-size:0.85rem;">Us Always ✨</p></div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section>
+    <div class="subtitle">How we grew together</div>
+    <h2>Our Love Journey</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Nov 2024</h4>
+          <p>The First Spark — Our paths crossed and everything changed.</p>
+        </div>
+      </div>
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <h4>Feb 2025</h4>
+          <p>Cozy Valentine's — Celebrating our very first Valentine's date.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Nov 2025</h4>
+          <p>One Year Anniversary — 365 days of endless laughs and unconditional love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reasons Section -->
+  <section>
+    <div class="subtitle">Just a few of the infinite things</div>
+    <h2>Why I Love You</h2>
+    <div class="reasons-container">
+      <div class="reason-card">
+        <div class="num">REASON 01</div>
+        <p>"Your radiant smile that brightens up even my darkest and most tiring days."</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">REASON 02</div>
+        <p>"The comfort of your hugs and knowing I have a safe home in you."</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">REASON 03</div>
+        <p>"Your endless patience, sweetness, and the sweet way you care for me."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Letter -->
+  <section>
+    <div class="subtitle">A message from my heart</div>
+    <h2>My Letter To You</h2>
+    <div class="letter-container" onclick="toggleLetter()">
+      <div class="envelope">
+        💌 <strong>Click to Open My Letter</strong>
+        <div class="letter-content" id="letterText">
+          My Dearest,<br><br>
+          Happy Monthsary! Thank you for being my constant support and best friend. Every single day with you is a gift I will always cherish. Looking forward to celebrating many more years together.<br><br>
+          <em>Yours always & forever ♥</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3>J & J</h3>
+    <p>“In all the world, there is no heart for me like yours.”</p>
+    <p>© 2026. Handcrafted with love.</p>
+  </footer>
+
+  <script>
+    // 1. Live Relationship Counter (Change date dito)
+    const startDate = new Date("2024-11-23T00:00:00").getTime();
+
+    function updateCounter() {
+      const now = new Date().getTime();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").innerText = String(days).padStart(2, '0');
+      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // 2. Letter Toggle
+    function toggleLetter() {
+      const content = document.getElementById("letterText");
+      content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+
+    // 3. Floating Hearts Background Generator
+    const heartContainer = document.getElementById('hearts');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '♥';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      heartContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
